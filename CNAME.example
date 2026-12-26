@@ -1,0 +1,4 @@
+# Template only - do NOT commit this as an active CNAME until you own the domain
+# and its DNS points to jcll520.github.io (or GitHub Pages A records for an apex).
+# Preferred: python deploy_github_pages.py --custom-domain pawtential.example.com
+pawtential.example.com
