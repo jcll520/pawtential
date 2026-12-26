@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawtential - Adoption Appeal & Fundraiser Studio</title>
+  <meta name="description" content="Client-side adoption appeal scoring and a ready-to-share pet fundraiser page. Built for PetFinder.my AI Fur Good.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Pawtential home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M8.8 14.2c1.7 0 3-1.8 3-4s-1.3-4-3-4-3 1.8-3 4 1.3 4 3 4Zm14.4 0c1.7 0 3-1.8 3-4s-1.3-4-3-4-3 1.8-3 4 1.3 4 3 4ZM16 16.8c2.6 0 5.1 1.8 5.1 4.4 0 2.2-1.7 3.6-3.7 3.6-.7 0-1-.3-1.4-.3s-.7.3-1.4.3c-2 0-3.7-1.4-3.7-3.6 0-2.6 2.5-4.4 5.1-4.4ZM4.9 18.4c1.3.2 2.3-1 2.5-2.7.2-1.7-.5-3.2-1.8-3.4-1.3-.2-2.4 1-2.6 2.7-.2 1.7.6 3.2 1.9 3.4Zm22.2 0c1.3-.2 2.1-1.7 1.9-3.4-.2-1.7-1.3-2.9-2.6-2.7-1.3.2-2 1.7-1.8 3.4.2 1.7 1.2 2.9 2.5 2.7Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Pawtential</strong>
+          <small>PetFinder.my AI Fur Good demo</small>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="pill pill-zero">0 API calls</span>
+        <span class="pill pill-zero">Runs in your browser</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Adoption appeal + digital fundraising</p>
+        <h1>Help every rescue pet look as <em>adoptable</em> on screen as it is in real life.</h1>
+        <p class="lede">Pawtential scores a pet profile with a compact client-side model, suggests concrete profile improvements, and turns the result into a shareable fundraiser page — with zero servers and zero inference bills.</p>
+        <div class="hero-points">
+          <span>Client-side ML</span>
+          <span>Model-based what-ifs</span>
+          <span>Simulated payment hook</span>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="How it works">
+        <div class="hero-step"><b>1</b><div><strong>Score the pet</strong><span>LightGBM model predicts an AdoptionSpeed proxy and converts it to an appeal percentile.</span></div></div>
+        <div class="hero-step"><b>2</b><div><strong>Lift the profile</strong><span>Counterfactual edits show which true changes would help the score most.</span></div></div>
+        <div class="hero-step"><b>3</b><div><strong>Raise support</strong><span>Generate a fundraiser page and test the simulated donation flow.</span></div></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Appeal scorer and fundraiser generator">
+      <div class="panel form-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Pet profile</h2>
+            <p>Edit any field and the score updates instantly.</p>
+          </div>
+          <div class="preset-row" aria-label="Sample profiles">
+            <button type="button" class="btn tiny ghost" id="preset-milo">Milo</button>
+            <button type="button" class="btn tiny ghost" id="preset-luna">Luna</button>
+            <button type="button" class="btn tiny ghost" id="preset-bella">Bella</button>
+          </div>
+        </div>
+
+        <form id="pet-form" autocomplete="off">
+          <fieldset>
+            <legend>Basics</legend>
+            <div class="field-grid">
+              <label class="field span-2">
+                <span>Pet name</span>
+                <input id="name" type="text" maxlength="60" placeholder="e.g. Milo">
+              </label>
+              <label class="field">
+                <span>Species</span>
+                <select id="species">
+                  <option value="1">Dog</option>
+                  <option value="2">Cat</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Age (months)</span>
+                <input id="age" type="number" min="0" max="320" step="1" value="6">
+              </label>
+              <label class="field span-2">
+                <span>Primary breed</span>
+                <select id="breed1"></select>
+              </label>
+              <label class="field">
+                <span>Second breed</span>
+                <select id="breed2"></select>
+              </label>
+              <label class="field">
+                <span>Gender</span>
+                <select id="gender">
+                  <option value="1">Male</option>
+                  <option value="2">Female</option>
+                  <option value="3">Mixed</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Litter / group quantity</span>
+                <input id="quantity" type="number" min="1" max="20" step="1" value="1">
+              </label>
+              <label class="field">
+                <span>Maturity size</span>
+                <select id="maturity">
+                  <option value="1">Small</option>
+                  <option value="2" selected>Medium</option>
+                  <option value="3">Large</option>
+                  <option value="4">Extra large</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Fur length</span>
+                <select id="fur">
+                  <option value="1">Short</option>
+                  <option value="2" selected>Medium</option>
+                  <option value="3">Long</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Appearance</legend>
+            <div class="field-grid three">
+              <label class="field">
+                <span>Color 1</span>
+                <select id="color1">
+                  <option value="1">Black</option>
+                  <option value="2" selected>Brown</option>
+                  <option value="3">Golden</option>
+                  <option value="4">Yellow</option>
+                  <option value="5">Cream</option>
+                  <option value="6">Gray</option>
+                  <option value="7">White</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Color 2</span>
+                <select id="color2">
+                  <option value="0">None</option>
+                  <option value="1">Black</option>
+                  <option value="2">Brown</option>
+                  <option value="3">Golden</option>
+                  <option value="4">Yellow</option>
+                  <option value="5">Cream</option>
+                  <option value="6" selected>Gray</option>
+                  <option value="7">White</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Color 3</span>
+                <select id="color3">
+                  <option value="0" selected>None</option>
+                  <option value="1">Black</option>
+                  <option value="2">Brown</option>
+                  <option value="3">Golden</option>
+                  <option value="4">Yellow</option>
+                  <option value="5">Cream</option>
+                  <option value="6">Gray</option>
+                  <option value="7">White</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Care &amp; status</legend>
+            <div class="field-grid three">
+              <label class="field">
+                <span>Vaccinated</span>
+                <select id="vaccinated">
+                  <option value="1">Yes</option>
+                  <option value="2">No</option>
+                  <option value="3" selected>Not sure</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Dewormed</span>
+                <select id="dewormed">
+                  <option value="1">Yes</option>
+                  <option value="2">No</option>
+                  <option value="3" selected>Not sure</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Sterilized</span>
+                <select id="sterilized">
+                  <option value="1">Yes</option>
+                  <option value="2" selected>No</option>
+                  <option value="3">Not sure</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Health</span>
+                <select id="health">
+                  <option value="1" selected>Healthy</option>
+                  <option value="2">Minor injury</option>
+                  <option value="3">Serious injury</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>State / location</span>
+                <select id="state"></select>
+              </label>
+              <label class="field">
+                <span>Adoption fee (RM)</span>
+                <input id="fee" type="number" min="0" max="3000" step="1" value="0">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Media &amp; story</legend>
+            <div class="field-grid">
+              <label class="field">
+                <span>Photos</span>
+                <input id="photos" type="number" min="0" max="30" step="1" value="3">
+              </label>
+              <label class="field">
+                <span>Videos</span>
+                <input id="videos" type="number" min="0" max="8" step="1" value="0">
+              </label>
+              <label class="field span-2">
+                <span>Description <small id="word-count">0 words</small></span>
+                <textarea id="description" rows="4" maxlength="3000" placeholder="Tell adopters about temperament, daily routine, health and what kind of home this pet needs."></textarea>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+        <p class="form-footnote">All scoring stays in this tab. No profile data is uploaded anywhere.</p>
+      </div>
+
+      <div class="results-column">
+        <section class="panel score-panel" aria-live="polite">
+          <div class="score-top">
+            <div class="ring" id="appeal-ring" style="--score: 50">
+              <div class="ring-inner">
+                <strong id="appeal-score">50</strong>
+                <span>Appeal score</span>
+              </div>
+            </div>
+            <div class="score-copy">
+              <p class="eyebrow">Predicted adoption appeal</p>
+              <div class="bucket-line">
+                <span class="bucket-badge mid" id="bucket-badge">Moderate appeal</span>
+                <span class="bucket-short" id="bucket-short">AdoptionSpeed 2</span>
+              </div>
+              <p class="score-note" id="score-note">Percentile vs 14,993 training profiles. Higher = predicted faster adoption.</p>
+              <div class="score-facts">
+                <span>Raw prediction <b id="pred-y">2.50</b></span>
+                <span>Thresholds <b>1.52 / 2.05 / 2.52 / 2.90</b></span>
+              </div>
+            </div>
+          </div>
+          <div class="scale" aria-hidden="true" title="Appeal score scale: low on the left, high on the right">
+            <div class="scale-seg worst"></div>
+            <div class="scale-seg low"></div>
+            <div class="scale-seg mid"></div>
+            <div class="scale-seg good"></div>
+            <div class="scale-seg best"></div>
+            <div class="scale-marker" id="scale-marker"></div>
+          </div>
+          <p class="proxy-note"><strong>Honest proxy:</strong> AdoptionSpeed is an adoption-speed proxy, not measured donation conversion. The model uses profile metadata + description length/shape features, not pet photos or deep text semantics.</p>
+        </section>
+
+        <section class="panel suggestions-panel">
+          <div class="panel-head compact">
+            <div>
+              <h2>Quick wins for this profile</h2>
+              <p>Model-based what-ifs: each edit is re-scored by the same model. Apply only changes that are true.</p>
+            </div>
+          </div>
+          <div id="suggestion-list" class="suggestion-list"></div>
+          <p id="suggestion-empty" class="empty-state hidden">No quick-win edit in the current list raised the score. The profile may already be well optimised for these signals.</p>
+        </section>
+
+        <section class="panel fundraiser-panel">
+          <div class="panel-head compact">
+            <div>
+              <h2>Fundraiser page preview</h2>
+              <p>Generated from the live profile and appeal score. Payment is simulated for the demo.</p>
+            </div>
+            <button type="button" class="btn tiny outline" id="btn-copy-share">Copy summary</button>
+          </div>
+
+          <div class="fundraiser-card">
+            <div class="fr-cover">
+              <div class="fr-avatar" id="fr-avatar" aria-hidden="true">P</div>
+              <div>
+                <p class="fr-kicker">Adoption appeal fundraiser</p>
+                <h3 id="fr-name">Pet name</h3>
+                <p class="fr-meta" id="fr-meta">Dog · Medium · 6 months</p>
+              </div>
+              <div class="fr-score-chip">
+                <strong id="fr-score">50</strong>
+                <span>appeal</span>
+              </div>
+            </div>
+            <p class="fr-story" id="fr-story"></p>
+            <div class="fr-progress-head">
+              <span><b id="fr-raised">RM 0</b> raised of <span id="fr-goal">RM 800</span></span>
+              <span id="fr-percent">0%</span>
+            </div>
+            <div class="progress"><div class="progress-bar" id="fr-progress" style="width:0%"></div></div>
+            <div class="fr-goal-row">
+              <label for="fr-goal-input">Fundraiser goal (RM)</label>
+              <input id="fr-goal-input" type="number" min="50" max="20000" step="50" value="800">
+            </div>
+            <div class="donate-row">
+              <button type="button" class="btn donate" data-amount="10">RM 10</button>
+              <button type="button" class="btn donate" data-amount="25">RM 25</button>
+              <button type="button" class="btn donate" data-amount="50">RM 50</button>
+              <button type="button" class="btn donate outline" id="btn-donate-custom">Custom</button>
+            </div>
+            <div class="donor-wall">
+              <span class="donor-title">Simulated donors</span>
+              <div id="fr-donors" class="donor-chips"><span class="donor-empty">No simulated donations yet.</span></div>
+            </div>
+            <p class="fr-footnote">Demo checkout only: no real money, no card details. In production this hook connects to a payment provider and PetFinder.my / shelter payouts.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="model-section" id="model-card">
+      <div class="section-head">
+        <p class="eyebrow">Model card &amp; cost</p>
+        <h2>Small model, honest validation, near-zero running cost.</h2>
+      </div>
+      <div class="model-grid">
+        <article class="model-card">
+          <h3>What runs in the browser</h3>
+          <div class="metric-row">
+            <div><strong id="metric-qwk">0.362</strong><span>QWK (nested thresholds)</span></div>
+            <div><strong id="metric-baseline">0.252</strong><span>linear baseline QWK</span></div>
+            <div><strong id="metric-trees">400</strong><span>small decision trees</span></div>
+            <div><strong id="metric-size">507 KB</strong><span>model.js</span></div>
+          </div>
+          <p>LightGBM L2 regression on 16 numeric features + one-hot categoricals predicts AdoptionSpeed 0-4. Four cut thresholds were tuned on other folds' OOF scores.</p>
+        </article>
+        <article class="model-card">
+          <h3>How it was validated</h3>
+          <p>5-fold <b>GroupKFold by RescuerID</b> (seed 42) keeps the same rescuer's pets out of both train and validation, preventing identity leakage.</p>
+          <p id="metric-folds">Fold QWK range with shipped thresholds: 0.325 - 0.388. Accuracy 0.349, macro-F1 0.297 on OOF.</p>
+          <p>The baseline logistic regression used the same folds and scored QWK 0.252.</p>
+        </article>
+        <article class="model-card">
+          <h3>Limits &amp; cost</h3>
+          <p><b>Limits:</b> rare class 0 recall is only 0.076; no images are used; description enters via length/shape statistics; what-ifs are associations, not causal proof.</p>
+          <p><b>Cost:</b> static hosting on GitHub Pages/Netlify free tier + client-side inference = <b>RM 0 server and RM 0 inference per 1,000 active users</b>. No paid API is called.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Pawtential is a hackathon prototype for <strong>PetFinder.my - AI Fur Good</strong>. It uses the provided Adoption Prediction starter data, never calls the live PetFinder.my site, and simulates all payments.</p>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <p class="eyebrow">Simulated payment hook</p>
+      <h3 id="modal-title">Support <span id="modal-pet">this pet</span></h3>
+      <p class="modal-amount" id="modal-amount">RM 25</p>
+      <p class="modal-copy">This is a demo checkout. No card details are collected and no real charge is made. In production this button would create a payment intent with a provider such as Stripe, PayPal or a local Malaysian gateway, then credit the shelter's fundraiser ledger.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="modal-cancel">Cancel</button>
+        <button type="button" class="btn primary" id="modal-confirm">Confirm simulated donation</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="model.js"></script>
+  <script src="inference.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
